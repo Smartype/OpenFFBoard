@@ -315,7 +315,7 @@ bool CDC_CommandInterface::readyToSend(){
 }
 
 
-
+#ifdef UARTCOMMANDS
 /*************************
  *
  * Uart command interface
@@ -402,4 +402,4 @@ void UART_CommandInterface::batchDone(){
 	resultsBuffer.shrink_to_fit();
 	Notify();
 }
-
+#endif

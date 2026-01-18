@@ -25,8 +25,8 @@ BUILD_DIR = build
 # source
 ######################################
 
-# Choose your board mcu F407VG or F411RE
-MCU_TARGET ?= F407VG
+# Choose your board mcu F407VG or F411RE, F411CE
+MCU_TARGET ?= F411CE
 # The directory of mcu target
 TARGET_DIR = Targets/$(MCU_TARGET)
 
@@ -76,6 +76,8 @@ CPP_SOURCES += $(wildcard FFBoard/UserExtensions/Src/*.cpp)
 # ASM sources
 ifeq ($(MCU_TARGET),F411RE)
 ASM_SOURCES = $(TARGET_DIR)/Core/Startup/startup_stm32f411retx.s
+else ifeq ($(MCU_TARGET),F411CE)
+ASM_SOURCES = $(TARGET_DIR)/Core/Startup/startup_stm32f411ceux.s
 else
 ASM_SOURCES = $(TARGET_DIR)/Core/Startup/startup_stm32f407vgtx.s
 endif
@@ -154,6 +156,8 @@ C_DEFS =  \
 -DUSE_HAL_DRIVER 
 ifeq ($(MCU_TARGET),F411RE)
 C_DEFS += -DSTM32F411xE
+else ifeq ($(MCU_TARGET),F411CE)
+C_DEFS += -DSTM32F411xE
 else
 C_DEFS += -DSTM32F407xx
 endif
@@ -179,6 +183,8 @@ CXXFLAGS = $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPTCPP) -Wall -fdata-sections -ffunc
 # link script
 ifeq ($(MCU_TARGET),F407VG_DISCO)
 LDSCRIPT = $(TARGET_DIR)/STM32F407VGTX_FLASH.ld
+else ifeq ($(MCU_TARGET),F411CE)
+LDSCRIPT = $(TARGET_DIR)/STM32F411CEUX_FLASH.ld
 else
 LDSCRIPT = $(TARGET_DIR)/STM32$(MCU_TARGET)TX_FLASH.ld
 endif

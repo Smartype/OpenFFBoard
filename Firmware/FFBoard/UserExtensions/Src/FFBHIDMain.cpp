@@ -260,12 +260,14 @@ void FFBHIDMain::usbResume(){
 
 // External interrupt pins
 void FFBHIDMain::exti(uint16_t GPIO_Pin){
+#ifdef BUTTON_A_GPIO_Port
 	if(GPIO_Pin == BUTTON_A_Pin){
 		// Button down?
 		if(HAL_GPIO_ReadPin(BUTTON_A_GPIO_Port, BUTTON_A_Pin)){
 			this->control.resetEncoder = true;
 		}
 	}
+#endif
 #ifdef E_STOP_Pin
 	if(GPIO_Pin == E_STOP_Pin){ // Emergency stop. low active
 //		if(HAL_GPIO_ReadPin(E_STOP_GPIO_Port, E_STOP_Pin) == GPIO_PIN_RESET){

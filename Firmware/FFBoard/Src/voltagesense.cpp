@@ -83,11 +83,15 @@ void brakeCheck(){
 	if(brakeActiveTime && HAL_GetTick() - brakeActiveTime > 5000){
 		// Brake resistor active over 5s. Shut down.
 		brake_failure = true;
+#ifdef DRV_BRAKE_GPIO_Port
 		HAL_GPIO_WritePin(DRV_BRAKE_GPIO_Port,DRV_BRAKE_Pin, GPIO_PIN_RESET);
+#endif
 		// can not create error here in ISR
 		//ErrorHandler::addError(resError);
 	}else{
+#ifdef DRV_BRAKE_GPIO_Port
 		HAL_GPIO_WritePin(DRV_BRAKE_GPIO_Port,DRV_BRAKE_Pin, braking_flag ? GPIO_PIN_SET:GPIO_PIN_RESET);
+#endif
 	}
 
 }

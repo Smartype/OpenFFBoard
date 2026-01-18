@@ -10,12 +10,17 @@
 Ledstruct_t sysled{
 	0,0,0,LED_SYS_GPIO_Port,LED_SYS_Pin,0
 };
+#ifdef LED_ERR_Pin
 Ledstruct_t errled{
 	0,0,0,LED_ERR_GPIO_Port,LED_ERR_Pin,0
 };
+#endif
+
+#ifdef LED_CLIP_Pin
 Ledstruct_t clipled{
 	0,0,0,LED_CLIP_GPIO_Port,LED_CLIP_Pin,0
 };
+#endif
 
 /**
  * Blinks led x times with period in ms
@@ -42,13 +47,17 @@ void pulseSysLed(){
 }
 
 void pulseErrLed(){
+#ifdef LED_ERR_Pin
 	if(errled.period == 0)
 		blinkLed(&errled, 250, 1);
+#endif
 }
 
 void pulseClipLed(){
+#ifdef LED_CLIP_Pin
 	if(clipled.period == 0)
 		blinkLed(&clipled, 100, 1);
+#endif
 }
 
 
@@ -56,10 +65,14 @@ void blinkSysLed(uint16_t period,uint16_t blinks){
 	blinkLed(&sysled, period, blinks);
 }
 void blinkErrLed(uint16_t period,uint16_t blinks){
+#ifdef LED_ERR_Pin
 	blinkLed(&errled, period, blinks);
+#endif
 }
 void blinkClipLed(uint16_t period,uint16_t blinks){
+#ifdef LED_CLIP_Pin
 	blinkLed(&clipled, period, blinks);
+#endif
 }
 
 void setLed(Ledstruct_t* led,uint8_t on){
@@ -68,11 +81,15 @@ void setLed(Ledstruct_t* led,uint8_t on){
 }
 
 void setClipLed(uint8_t on){
+#ifdef LED_CLIP_Pin
 	setLed(&clipled,on);
+#endif
 }
 
 void setErrLed(uint8_t on){
+#ifdef LED_ERR_Pin
 	setLed(&errled,on);
+#endif
 }
 
 void setSysLed(uint8_t on){
@@ -101,7 +118,11 @@ void updateLed(Ledstruct* led){
  * Must be called periodically to update the state of LEDs
  */
 void updateLeds(){
+#ifdef LED_CLIP_Pin
 	updateLed(&clipled);
+#endif
+#ifdef LED_ERR_Pin
 	updateLed(&errled);
+#endif
 	updateLed(&sysled);
 }
